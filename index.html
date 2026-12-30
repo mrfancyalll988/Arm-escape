@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!-- SMALL VERSION -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arm Escape</title>
+<body style="margin:0;background:#101b2d">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import*as o from"three";import{VRButton as Q}from"three/addons/webxr/VRButton.js";const r=o.Vector3,
+m=new o.WebGLRenderer({antialias:!0});m.setSize(innerWidth,innerHeight),m.xr.enabled=!0,document.body.
+append(m.domElement,Q.createButton(m));const c=new o.Scene;c.background=new o.Color(1055533),c.fog=new o.
+Fog(1055533,6,24),c.add(new o.HemisphereLight(12572415,3483676,2));const h=new o.PerspectiveCamera(70,
+innerWidth/innerHeight,.05,100);h.position.y=1.6;const u=new o.Group;u.add(h),c.add(u);const q=[];function x(n,t,a,e,i,s,B){
+const f=new o.Mesh(new o.BoxGeometry(e,i,s),new o.MeshLambertMaterial({color:B}));f.position.set(n,t,
+a),f.add(new o.LineSegments(new o.EdgesGeometry(f.geometry),new o.LineBasicMaterial({color:659484}))),
+c.add(f),q.push(new o.Box3().setFromObject(f))}x(0,-.5,0,16,1,16,4478059),x(0,2,-8,16,4,.5,2832978),
+x(0,2,8,16,4,.5,2832978),x(-8,2,0,.5,4,16,3293788),x(8,2,0,.5,4,16,3293788),[[-3,-2,1],[3,-3,1.6],[-4,
+3,2],[4,3,.8],[5,1,1.2],[0,-5,2.4]].forEach(([n,t,a])=>x(n,a/2,t,1.5,a,1.5,13072431)),x(-5.5,2.2,-5,
+3,.3,3,7311226);const A=new r(0,0,3.5),k=new o.Mesh(new o.PlaneGeometry(4,6.25),new o.MeshBasicMaterial(
+{color:3129201}));k.rotation.x=-Math.PI/2,k.position.set(0,.01,4.625),c.add(k);for(const n of[-2,2]){
+const t=new o.Mesh(new o.BoxGeometry(.12,1.5,.12),new o.MeshBasicMaterial({color:8257456}));t.position.
+set(n,.75,1.5),c.add(t)}const U=n=>Math.abs(n.x)<2&&n.z>1.5,E=new o.MeshLambertMaterial({color:14246430}),
+M=new o.MeshLambertMaterial({color:15913888}),H=new o.MeshBasicMaterial({color:1118481});function l(n,t,a,e,i,s,B=1,f=1,W=1){
+const L=new o.Mesh(new o.SphereGeometry(a,16,12),t);return L.position.set(e,i,s),L.scale.set(B,f,W),
+n.add(L),L}const G=new o.Group;c.add(G);const g=new o.Group;l(g,E,.22,0,0,0,1.1,1.2,.8),l(g,M,.16,0,
+-.02,-.08,1,1.15,.7),G.add(g);const p=new o.Group;l(p,E,.17,0,0,0),l(p,M,.12,0,-.03,-.09,1.1,1,.7),l(
+p,H,.025,-.05,.01,-.17),l(p,H,.025,.05,.01,-.17),l(p,E,.06,-.17,.03,0),l(p,E,.06,.17,.03,0),G.add(p);
+const V=[0,1].map(n=>{const t=m.xr.getControllerGrip(n);u.add(t);const a=new o.Group;l(a,M,.08,0,0,0,
+1,.7,1.1);for(const s of[-.045,0,.045])l(a,M,.028,s,0,-.1,1,1,1.8);l(a,M,.03,-.085,0,-.02,1,1,1.6);const e=new o.
+Mesh(new o.CylinderGeometry(.05,.075,1,12),E);G.add(a,e);const i={grip:t,mesh:a,arm:e,side:n?1:-1,on:!1,
+anchor:new r,normal:new r};return t.addEventListener("connected",s=>i.side=s.data.handedness==="left"?
+-1:1),i}),v=G.clone();v.scale.z=-1,v.position.z=10,c.add(v),p.visible=!1;for(const n of[-1.3,1.3]){const t=new o.
+Mesh(new o.BoxGeometry(.1,2.4,.1),M);t.position.set(n,1.2,5),c.add(t)}const F=new o.Mesh(new o.BoxGeometry(
+2.7,.1,.1),M);F.position.set(0,2.4,5),c.add(F);function j(){const n=h.getWorldPosition(new r),t=h.getWorldDirection(
+new r),a=Math.atan2(-t.x,-t.z);g.rotation.y=a,g.position.set(n.x+Math.sin(a)*.12,n.y-.4,n.z+Math.cos(
+a)*.12),g.updateMatrixWorld(),p.position.copy(n),h.getWorldQuaternion(p.quaternion);for(const e of V){
+e.grip.getWorldQuaternion(e.mesh.quaternion),e.mesh.scale.x=e.side;const i=g.localToWorld(new r(e.side*
+.22,.1,0)),s=e.mesh.position.clone().sub(i);e.arm.position.copy(i).addScaledVector(s,.5),e.arm.scale.
+y=s.length(),e.arm.quaternion.setFromUnitVectors(new r(0,1,0),s.normalize())}G.children.forEach((e,i)=>{
+const s=v.children[i];s.position.copy(e.position),s.quaternion.copy(e.quaternion),s.scale.copy(e.scale)})}
+const y=new o.Group;l(y,new o.MeshLambertMaterial({color:1511964}),.45,0,0,0);const O=new o.MeshBasicMaterial(
+{color:16722474,fog:!1});l(y,O,.07,-.15,.1,.42),l(y,O,.07,.15,.1,.42),c.add(y);const R=new r(0,1,-6.5),
+z=document.createElement("canvas");z.width=512,z.height=128;const $=new o.CanvasTexture(z),D=new o.Mesh(
+new o.PlaneGeometry(4,1),new o.MeshBasicMaterial({map:$}));D.position.set(0,3,-7.7),c.add(D);let I="";
+function Z(n){if(n===I)return;I=n;const t=z.getContext("2d");t.fillStyle="#17243a",t.fillRect(0,0,512,
+128),t.fillStyle="#ffb347",t.font="bold 44px sans-serif",t.textAlign="center",t.fillText(n,256,80),$.
+needsUpdate=!0}const d=new r,b=[];let w=0,S=0,P=!1,C=0;function T(){S=Math.max(S,w),w=0,u.position.set(
+A.x-h.position.x,0,A.z-h.position.z),u.updateMatrixWorld(!0),d.set(0,0,0),b.length=0,P=!1,V.forEach(
+n=>{n.on=!1,n.grip.getWorldPosition(n.mesh.position)}),y.position.copy(R)}
+m.xr.addEventListener("sessionstart",()=>{w=0,C=3}),T();function N(n,t){for(const a of q){const e=a.clampPoint(n,new r),i=n.clone().
+sub(e),s=i.length();if(s>1e-5&&s<t)return i.divideScalar(s),{n:i,point:e.addScaledVector(i,t+.005)}}}
+function J(n){const t=new r;let a=0;u.updateMatrixWorld(!0);for(const e of V){const i=e.grip.getWorldPosition(
+new r);if(e.on){const s=i.clone().sub(e.anchor);(s.length()>.7||s.dot(e.normal)>.03)&&(e.on=!1)}else{
+const s=e.mesh.position.clone(),B=Math.min(40,Math.ceil(s.distanceTo(i)/.04));for(let f=1;f<=B&&!e.on;f++){
+const W=N(s.clone().lerp(i,f/B),.09);W&&(e.on=!0,e.anchor.copy(W.point),e.normal.copy(W.n))}}e.on?(t.
+add(e.anchor).sub(i),a++,e.mesh.position.copy(e.anchor)):e.mesh.position.copy(i)}a?(d.copy(t.divideScalar(
+a*n)).clampLength(0,7),b.push(d.clone()),b.length>6&&b.shift(),P=!0):(P&&(d.set(0,0,0),b.forEach(e=>d.
+add(e)),d.multiplyScalar(1.15/b.length).clampLength(0,7),b.length=0,P=!1),d.y-=9.8*n)}function K(n){
+for(let t=0;t<4;t++){u.position.addScaledVector(d,n/4);const a=h.getWorldPosition(new r);a.y-=.35;const e=N(
+a,.3);if(!e)continue;u.position.add(e.point.sub(a));const i=d.dot(e.n);i<0&&d.addScaledVector(e.n,-i),
+e.n.y>.7&&(d.x*=.97,d.z*=.97)}}const X=new o.Clock;m.setAnimationLoop(()=>{const n=Math.min(X.getDelta(),
+.03333333333333333);if(m.xr.isPresenting&&n>0){C>0&&--C===0&&T(),J(n),K(n);const t=h.getWorldPosition(
+new r),a=U(t);a?(S=Math.max(S,w),w=0):w+=n;const e=a?R:t,i=Math.min(1.1+w*.015,2.6),s=y.position;(a||
+w>2)&&s.add(e.clone().sub(s).clampLength(0,i*n)),Math.abs(s.x)<2.5&&s.z>1&&(s.z-1<2.5-Math.abs(s.x)?
+s.z=1:s.x=s.x<0?-2.5:2.5),y.lookAt(t),(!a&&s.distanceTo(t)<.6||t.y<-5)&&T(),Z(a?`SAFE ZONE   Best: ${Math.
+floor(S)}s`:`Alive: ${Math.floor(w)}s   Best: ${Math.floor(S)}s`)}j(),m.render(c,h)});
+</script>
+<!-- END -->
